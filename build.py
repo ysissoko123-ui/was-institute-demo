@@ -238,7 +238,7 @@ def head(lang, title, desc):
         "<meta property=\"og:image\" content=\"" + base + "img/students.jpg\">\n"
         "<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"><link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n"
         "<link href=\"https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap\" rel=\"stylesheet\">\n"
-        "<link rel=\"stylesheet\" href=\"" + base + "styles.css\">\n</head>\n<body>\n"
+        "<link rel=\"stylesheet\" href=\"" + base + "styles.css?v=3\">\n</head>\n<body>\n"
         "<div class=\"demo-bar\">" + L(lang, "Maquette de démonstration — non officielle", "Demonstration mockup — unofficial") + "</div>")
 
 def header(lang, fr_slug, en_slug):
@@ -278,7 +278,7 @@ def footer(lang):
         "</div><div class=\"fbottom\">" + L(lang, "Maquette réalisée à partir du contenu public réel de WAS Institute. Aucune affiliation.",
         "Mockup built from WAS Institute’s real public content. No affiliation.") + "</div></div></footer>"
         "<a class=\"wa\" href=\"https://wa.me/" + WA + "\" aria-label=\"WhatsApp\">💬</a>"
-        "<script src=\"" + base + "scripts.js\"></script></body></html>")
+        "<script src=\"" + base + "scripts.js?v=3\"></script></body></html>")
 
 def page(lang, title, desc, fr_slug, en_slug, body):
     return head(lang, title, desc) + header(lang, fr_slug, en_slug) + body + footer(lang)
