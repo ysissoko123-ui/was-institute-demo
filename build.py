@@ -4,6 +4,7 @@
 Contenu 100% réel (site public WAS). noindex. FR principal / EN second.
 Réutilisable: ce fichier est la base du skill `generateur-site-client`."""
 import os, shutil, html
+from urllib.parse import quote
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, "img-source"); IMG = os.path.join(ROOT, "img")
@@ -30,6 +31,8 @@ EMAIL1 = "contact@wasinstituteonline.com"; EMAIL2 = "emmanuel@wasinstituteonline
 ADDR = "Pig Farm, Kotobabi Road, Accra – Ghana"
 YT = "https://www.youtube.com/channel/UC64uP7l3gFCS-U0vUtcmgiw"
 FB = "https://www.facebook.com/WAS-institute-1827261980834058"
+
+WA_SVG = ('<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16.04 3C9.4 3 4 8.4 4 15.04c0 2.12.55 4.11 1.52 5.84L4 29l8.32-1.48a12 12 0 0 0 3.72.58c6.64 0 12.04-5.4 12.04-12.04S22.68 3 16.04 3zm0 21.86c-1.15 0-2.27-.22-3.32-.66l-.24-.09-4.94.88.9-4.82-.15-.25a9.85 9.85 0 0 1-1.5-5.24c0-5.42 4.41-9.83 9.83-9.83s9.83 4.41 9.83 9.83-4.41 9.84-9.83 9.84zm5.4-7.36c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.76.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.44-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.2-.24-.57-.48-.5-.66-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.03 1.01-1.03 2.46 0 1.45 1.06 2.85 1.2 3.05.15.2 2.08 3.18 5.04 4.46.7.3 1.25.48 1.68.62.71.22 1.35.19 1.86.12.57-.09 1.75-.72 2-1.41.24-.69.24-1.28.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>')
 
 FR, EN = "fr", "en"
 def L(lang, fr, en): return fr if lang == FR else en
@@ -205,6 +208,33 @@ footer.site a{color:#b9c8dc}footer.site a:hover{color:var(--gold-l)}
  .g2,.g3,.g4{grid-template-columns:1fr}.row{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr}.band{padding:30px}
  .level{grid-template-columns:1fr;gap:8px}.hero{min-height:90vh}.hero .in{padding:96px 0 80px}.gallery .gitem.wide{grid-column:auto}}
 @media(max-width:400px){.langsw a{padding:6px 10px}.brand img.crest{height:38px}.brand .wm img{height:15px}}
+.calc-box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:32px;margin-top:28px}
+.calc-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px}
+.field{margin-bottom:24px}.field:last-child{margin-bottom:0}
+.field .lbl{display:block;font-weight:600;font-size:.85rem;margin-bottom:10px;color:var(--midnight)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{border:1px solid var(--line);background:#fff;padding:10px 16px;border-radius:999px;font:inherit;font-size:.84rem;
+ font-weight:500;cursor:pointer;transition:.25s;color:var(--ink);line-height:1.3}
+.seg button[aria-pressed="true"]{background:var(--midnight);color:var(--gold-l);border-color:var(--midnight)}
+.seg button:hover{border-color:var(--gold)}
+.switch{display:flex;gap:12px;align-items:flex-start;background:var(--stone);border:1px solid var(--line);border-radius:10px;
+ padding:15px 17px;cursor:pointer;font-weight:500}
+.switch input{width:auto;margin:3px 0 0}
+.switch small{display:block;color:var(--muted);font-size:.78rem;margin-top:2px}
+.summary{background:var(--midnight);color:#dfe8f3;border-radius:var(--radius);padding:26px}
+.summary .row{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.1);
+ font-size:.9rem}
+.summary .row span{color:#9fb2c9}.summary .row b{color:var(--gold-l);text-align:right}
+.summary .total{display:flex;justify-content:space-between;gap:14px;padding:18px 0 6px;font-family:'Cormorant Garamond',serif;
+ font-size:1.55rem;color:#fff;font-weight:600}
+.summary .total b{color:var(--gold-l)}
+.wa-btn{display:flex;align-items:center;justify-content:center;gap:10px;background:#25D366;color:#fff;padding:14px;
+ border-radius:8px;font-weight:600;margin-top:20px;transition:.3s}
+.wa-btn:hover{background:#1eb55a;transform:translateY(-2px)}
+.wa-btn svg{width:20px;height:20px;fill:#fff}
+.wa-note{font-size:.76rem;color:#9fb2c9;margin:11px 0 0;line-height:1.5}
+.flag-note{font-size:.76rem;color:#e7cf8e;margin:14px 0 0;line-height:1.55;border-top:1px solid rgba(255,255,255,.12);padding-top:14px}
+@media(max-width:680px){.calc-grid{grid-template-columns:1fr;gap:26px}.calc-box{padding:22px}}
 """
 
 JS = r"""
@@ -222,6 +252,45 @@ document.addEventListener('DOMContentLoaded',function(){
   if(lb){document.querySelectorAll('.gallery a').forEach(function(a){a.addEventListener('click',function(ev){ev.preventDefault();lb.querySelector('img').src=a.getAttribute('href');lb.classList.add('open');});});
    lb.addEventListener('click',function(ev){if(ev.target!==lb.querySelector('img'))lb.classList.remove('open');});
    document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('open');});}
+});
+document.addEventListener('DOMContentLoaded',function(){
+  var box=document.getElementById('calc-app');if(!box)return;
+  var EN=document.documentElement.lang==='en';
+  var LOCALE=EN?'en-GB':'fr-FR';
+  var WA_NUMBER='233266589034';
+  var HOUSING={none:0,gh:85000,wk:100000,ho2:65000,r3:55000};
+  var prog='general',house='gh',addon=false;
+  function fmt(n){return n.toLocaleString(LOCALE)+' CFA';}
+  function set(id,t){var el=document.getElementById(id);if(el)el.textContent=t;}
+  function labelOf(id,val){var s=document.getElementById(id);var b=s?s.querySelector('button[data-val="'+val+'"]'):null;return b?b.textContent:val;}
+  function bindSeg(id,cb){var s=document.getElementById(id);if(!s)return;
+    s.addEventListener('click',function(e){var b=e.target.closest('button[data-val]');if(!b)return;var v=b.getAttribute('data-val');
+      Array.prototype.forEach.call(s.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x.getAttribute('data-val')===v?'true':'false');});cb(v);});}
+  function syncAddon(){var f=document.getElementById('field-addon'),c=document.getElementById('s-addon');if(!f||!c)return;
+    var only=prog==='individual';f.hidden=only;if(only&&c.checked){c.checked=false;addon=false;}}
+  function monthsVal(){var m=document.getElementById('months');return m?(parseInt(m.value,10)||1):1;}
+  function updateWa(total,months){var a=document.getElementById('calc-wa');if(!a)return;
+    var houseTxt=house==='none'?(EN?'no housing':'sans logement'):labelOf('seg-house',house);
+    var lines=EN
+      ?['Hello WAS Institute,','I would like information. Here is my estimate:','Course: '+labelOf('seg-prog',prog),
+        addon?'Computer course as an add-on: yes':null,'Length: '+months+' month(s)','Accommodation: '+houseTxt,
+        'Housing total: '+fmt(total),'Tuition: on request (please confirm)','Could you confirm the course and housing details?']
+      :['Bonjour WAS Institute,','Je souhaite des informations. Voici mon estimation :','Cours : '+labelOf('seg-prog',prog),
+        addon?"Cours d\u2019informatique en plus : oui":null,'Dur\u00e9e : '+months+' mois','Logement : '+houseTxt,
+        'Total logement : '+fmt(total),'Formation : sur demande (\u00e0 valider)','Pouvez-vous me confirmer les cours et le logement ?'];
+    lines=lines.filter(function(x){return x;});
+    a.href='https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(lines.join('\n'));}
+  function calc(){var months=monthsVal();var h=HOUSING[house]*months;
+    set('r-prog',labelOf('seg-prog',prog));set('r-months',months+(EN?' month(s)':' mois'));
+    set('r-form',EN?'On request (to confirm)':'Sur demande (\u00e0 valider)');
+    set('r-addon',EN?'On request (to confirm)':'Sur demande (\u00e0 valider)');
+    var rowAdd=document.getElementById('row-addon');if(rowAdd)rowAdd.hidden=!(addon&&prog!=='individual');
+    set('r-house',h?fmt(h):(EN?'none':'sans logement'));set('r-total',fmt(h));updateWa(h,months);}
+  bindSeg('seg-prog',function(v){prog=v;syncAddon();calc();});
+  bindSeg('seg-house',function(v){house=v;calc();});
+  var m=document.getElementById('months');if(m)m.addEventListener('change',calc);
+  var c=document.getElementById('s-addon');if(c)c.addEventListener('change',function(){addon=c.checked;calc();});
+  syncAddon();calc();
 });
 """
 
@@ -380,6 +449,90 @@ def levels_list(lang):
     return '<div class="grid" style="gap:16px">' + "".join(out) + "</div>"
 
 # ---------- pages ----------
+CALC_PROG = [
+    ("general", "Anglais général", "General English"),
+    ("tests", "Préparation tests (IELTS / TOEFL)", "Test preparation (IELTS / TOEFL)"),
+    ("business", "Professionnel & Affaires", "Professional & Business"),
+    ("individual", "Individuel intensif", "Intensive one-to-one"),
+]
+# Prix RÉELS du logement (site public WAS), CFA / mois. Formation = sur demande (aucun chiffre).
+CALC_HOUSE = [
+    ("none", "Sans logement", "No housing", 0),
+    ("gh", "Guesthouse (1 pers.)", "Guesthouse (1 pers.)", 85000),
+    ("wk", "Chambre travailleurs (1 pers.)", "Workers’ room (1 pers.)", 100000),
+    ("ho2", "Hostel (2 pers.)", "Hostel (2 pers.)", 65000),
+    ("r3", "Chambre (3 pers.)", "Room (3 pers.)", 55000),
+]
+
+def calculator(lang):
+    def seg(id_, opts):
+        b = "".join('<button type="button" data-val="%s" aria-pressed="%s">%s</button>'
+                    % (v, "true" if on else "false", esc(lbl)) for v, lbl, on in opts)
+        return '<div class="seg" id="%s" role="group">%s</div>' % (id_, b)
+    prog = [(v, (fr if lang == FR else en), v == "general") for v, fr, en in CALC_PROG]
+    house = [(v, (fr if lang == FR else en), v == "gh") for v, fr, en, p in CALC_HOUSE]
+    months = "".join('<option value="%d"%s>%d</option>' % (m, " selected" if m == 3 else "", m)
+                     for m in (1, 2, 3, 6, 9, 12))
+    note = L(lang,
+        "Chiffres du logement : site public de WAS Institute — Guesthouse 85 000, chambre travailleurs 100 000, "
+        "Hostel (2) 65 000, chambre (3) 55 000 CFA par mois. Prix de la formation : non publiés → sur demande, "
+        "à valider avec WAS. Aucun montant de formation n’est inventé.",
+        "Housing figures: WAS Institute’s public site — Guesthouse 85,000, workers’ room 100,000, "
+        "Hostel (2) 65,000, room (3) 55,000 CFA per month. Tuition price: not published → on request, "
+        "to confirm with WAS. No tuition amount is invented.")
+    default_msg = L(lang, "Bonjour WAS Institute, je souhaite des informations sur les cours et le logement.",
+                    "Hello WAS Institute, I would like information about the courses and accommodation.")
+    wa_href = "https://wa.me/" + WA + "?text=" + quote(default_msg)
+    inner = (
+        '<p class="eyebrow">' + L(lang, "Calculatrice de budget", "Budget calculator") + '</p>'
+        '<h2>' + L(lang, "Estimez votre budget logement", "Work out your housing budget") + '</h2>'
+        '<p class="lead">' + L(lang,
+            "Choisissez votre programme d’anglais, la durée et le logement : le total du logement s’affiche "
+            "immédiatement. La formation reste « sur demande ».",
+            "Choose your English programme, length of stay and accommodation: the housing total appears "
+            "instantly. Tuition stays on request.") + '</p>'
+        '<div class="calc-box" id="calc-app"><div class="calc-grid"><div>'
+        '<div class="field"><span class="lbl">' + L(lang, "1. Votre programme", "1. Your programme") + '</span>'
+        + seg("seg-prog", prog) + '</div>'
+        '<div class="field" id="field-addon"><label class="switch"><input type="checkbox" id="s-addon">'
+        '<span>' + L(lang, "Ajouter le cours d’informatique", "Add the computer course")
+        + '<small>' + L(lang, "En plus de l’anglais — tarif sur demande", "On top of English — price on request")
+        + '</small></span></label></div>'
+        '<div class="field"><label for="months">' + L(lang, "2. Durée (mois)", "2. Length (months)")
+        + '</label><select id="months">' + months + '</select></div>'
+        '<div class="field"><span class="lbl">' + L(lang, "3. Logement", "3. Accommodation") + '</span>'
+        + seg("seg-house", house) + '</div>'
+        '</div><div class="summary" aria-live="polite">'
+        '<div class="row"><span>' + L(lang, "Programme", "Programme") + '</span><b id="r-prog">—</b></div>'
+        '<div class="row"><span>' + L(lang, "Durée", "Length") + '</span><b id="r-months">—</b></div>'
+        '<div class="row"><span>' + L(lang, "Formation", "Tuition") + '</span><b id="r-form">—</b></div>'
+        '<div class="row" id="row-addon" hidden><span>' + L(lang, "Informatique en plus", "Computer course add-on")
+        + '</span><b id="r-addon">—</b></div>'
+        '<div class="row"><span>' + L(lang, "Logement", "Accommodation") + '</span><b id="r-house">—</b></div>'
+        '<div class="total"><span>' + L(lang, "Total logement", "Housing total") + '</span><b id="r-total">—</b></div>'
+        '<a class="wa-btn" id="calc-wa" href="' + wa_href + '" target="_blank" rel="noopener">' + WA_SVG + ' '
+        + L(lang, "Envoyer sur WhatsApp", "Send on WhatsApp") + '</a>'
+        '<p class="wa-note">' + L(lang,
+            "Le message part déjà rempli avec votre programme, la durée, le logement et le total — modifiable avant l’envoi.",
+            "The message is pre-filled with your programme, length, accommodation and total — editable before sending.")
+        + '</p>'
+        '<p class="flag-note">⚠️ ' + esc(note) + '</p></div></div></div>')
+    return '<section id="budget" class="calc"><div class="wrap">' + inner + '</div></section>'
+
+def calc_hook(lang):
+    return ("<section class=\"tight\"><div class=\"wrap\"><div class=\"band reveal\"><div><h2>"
+        + L(lang, "Calculez votre budget logement", "Work out your housing budget")
+        + "</h2><div class=\"flags\">85 000 · 100 000 · 65 000 · 55 000 CFA"
+        + L(lang, " / mois", " / month") + "</div></div><div><p>"
+        + L(lang, "Programme, durée et logement : le total du logement s’affiche en un instant, et le message "
+                  "WhatsApp part pré-rempli. La formation reste sur demande.",
+                "Programme, length of stay and accommodation: the housing total appears instantly and the WhatsApp "
+                "message is pre-filled. Tuition stays on request.") + "</p>"
+        + "<a class=\"btn btn-gold\" href=\"" + href(lang, "logement.html", "en/accommodation.html") + "#budget\">"
+        + L(lang, "Ouvrir la calculatrice", "Open the calculator")
+        + "</a></div></div></div></section>")
+
+
 def build_index(lang):
     b = hero(lang, ["students.jpg", "graduation.jpg", "ghana-gate.jpg"],
              L(lang, "Apprenez l’anglais à Accra, au Ghana", "Learn English in Accra, Ghana"),
@@ -397,6 +550,7 @@ def build_index(lang):
     b += ("<section><div class=\"wrap\"><div class=\"reveal\" style=\"text-align:center;margin-bottom:34px\">"
           "<span class=\"eyebrow ctr\">" + L(lang, "Logement étudiant", "Student accommodation") + "</span><h2>"
           + L(lang, "Logements proches du campus", "Housing close to campus") + "</h2></div>" + accom_cards(lang) + "</div></section>")
+    b += calc_hook(lang)
     b += social_section(lang)
     b += gallery_section(lang)
     b += cta_section(lang)
@@ -424,6 +578,7 @@ def build_accom(lang):
     b += ("<section><div class=\"wrap\">" + accom_cards(lang)
           + "<div class=\"notice\" style=\"margin-top:26px\">" + L(lang, "Prix issus du site public de WAS Institute. Un dépôt de 3 mois minimum s’applique. À confirmer.",
           "Prices from WAS Institute’s public site. A minimum 3-month deposit applies. To confirm.") + "</div></div></section>")
+    b += calculator(lang)
     b += cta_section(lang); return b
 
 def build_apply(lang):
