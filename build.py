@@ -299,10 +299,17 @@ def cta_section(lang):
         "<a class=\"btn btn-gold\" href=\"" + href(lang, "inscription.html", "en/apply.html") + "\">" + L(lang, "Formulaire d’inscription", "Application form") + "</a></div></div></section>")
 
 def stats_band(lang):
-    cells = [("2012", L(lang, "Année de création", "Founded")), ("19", L(lang, "Formations informatiques", "IT courses")),
-             ("3", L(lang, "Niveaux d’anglais", "English levels")), ("55000", L(lang, "CFA/mois — logement dès", "CFA/month — housing from"))]
-    inner = "".join('<div class="stat"><div class="num" data-to="%s">%s</div><div class="lbl">%s</div></div>' % (t, greet, lbl) for t, lbl in [("2012", cells[0][1]), ("19", cells[1][1]), ("3", cells[2][1]), ("55000", cells[3][1])] for greet in [t])
-    return "<section class=\"dark tight\"><div class=\"wrap\"><div class=\"stats reveal\">" + inner + "</div></div></section>"
+    data = [("2012", L(lang, "Année de création", "Founded"), False),
+            ("19", L(lang, "Formations informatiques", "IT courses"), True),
+            ("3", L(lang, "Niveaux d’anglais", "English levels"), True),
+            ("55000", L(lang, "CFA/mois — logement dès", "CFA/month — housing from"), True)]
+    parts = []
+    for val, lbl, anim in data:
+        if anim:
+            parts.append('<div class="stat"><div class="num" data-to="%s">0</div><div class="lbl">%s</div></div>' % (val, esc(lbl)))
+        else:
+            parts.append('<div class="stat"><div class="num">%s</div><div class="lbl">%s</div></div>' % (val, esc(lbl)))
+    return "<section class=\"dark tight\"><div class=\"wrap\"><div class=\"stats reveal\">" + "".join(parts) + "</div></div></section>"
 
 def francophone_band(lang):
     return ("<section class=\"tight\"><div class=\"wrap\"><div class=\"band reveal\"><div><h2>"
