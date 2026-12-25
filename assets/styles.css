@@ -277,3 +277,34 @@ footer .bottom .demo{color:var(--gold-soft)}
   .card:hover,.btn:hover{transform:none}
   .card:hover .card-img img{transform:none}
 }
+
+/* =====================================================================
+   THÈME « WAS Institute » — bleu encre + ambre, titres SANS-SERIF,
+   angles nets, fond froid. Distinct du thème vert/serif de Green U.
+   ===================================================================== */
+:root{
+  --navy:#0b2a4a; --navy-2:#0f3a63; --navy-3:#061a30;
+  --gold:#e08a1e; --gold-soft:#f4ad4a; --gold-ink:#a15a0e;
+  --paper:#f3f7fb; --card:#ffffff; --ink:#0d1b2a; --muted:#4f6779;
+  --line:#dbe5ef; --ok:#1f7a4d; --err:#b3261e;
+  --warn-bg:#fff5e8; --warn-bd:#f0c98a;
+  --serif:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --r-sm:8px; --r:12px; --r-lg:16px; --r-xl:18px;
+  --shadow:0 18px 44px rgba(7,29,51,.16);
+  --shadow-sm:0 6px 18px rgba(7,29,51,.08);
+}
+header.nav{background:rgba(255,255,255,.92)}
+.brand .mark{background:linear-gradient(135deg,#0b2a4a,#0f3a63);color:#f4ad4a}
+.btn,.btn.gold,.btn.ghost{border-radius:10px}
+.card{border-radius:12px}
+.card-img{border-radius:12px 12px 0 0}
+.bb-view{border-radius:14px}
+.bb-1{background:radial-gradient(120% 130% at 82% 12%,#2f6da3 0%,#0f3a63 42%,#061a30 100%)}
+.bb-2{background:radial-gradient(120% 130% at 80% 10%,#c9770f 0%,#5a3a12 40%,#061a30 100%)}
+.bb-3{background:radial-gradient(120% 130% at 20% 12%,#2f6da3 0%,#0f3a63 46%,#061a30 100%)}
+.bb-4{background:radial-gradient(120% 130% at 78% 14%,#0f5a6b 0%,#0f3a63 46%,#061a30 100%)}
+.topbar{background:#061a30}
+footer{background:#061a30}
+.notice{background:#0c2136;color:#f4ad4a}
+/* Titres sans-serif un cran plus serré pour l'identité moderne */
+h1,h2,h3{letter-spacing:-.02em}
